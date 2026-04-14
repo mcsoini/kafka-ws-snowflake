@@ -1,0 +1,17 @@
+FROM curlimages/curl
+
+USER root
+
+RUN apk add jq bash
+
+COPY snowflake_connector_data.json \
+    post_snowflake_connector.sh \
+    /
+    
+RUN chmod +x /post_snowflake_connector.sh
+
+USER curl_user
+
+WORKDIR /
+
+CMD ["/post_snowflake_connector.sh"]

@@ -1,0 +1,20 @@
+{
+  "name": "__CONNECTOR_NAME__",
+  "config": {
+    "connector.class": "com.snowflake.kafka.connector.SnowflakeSinkConnector",
+    "name": "__CONNECTOR_NAME__",
+    "tasks.max": "1",
+    "buffer.flush.time": "10",
+    "buffer.count.records": "10",
+    "buffer.size.bytes": "65536",
+    "topics": "__TOPICS__",
+    "snowflake.url.name": "IS91312.switzerland-north.azure.snowflakecomputing.com",
+    "snowflake.user.name": "acidmule",
+    "snowflake.private.key": "__SNOWFLAKE_PRIVATE_KEY__",
+    "snowflake.private.key.passphrase": "__SNOWFLAKE_PRIVATE_KEY_PASSPHRASE__",
+    "snowflake.database.name": "kafka_test",
+    "snowflake.schema.name": "public",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "com.snowflake.kafka.connector.records.SnowflakeJsonConverter"
+  }
+}
