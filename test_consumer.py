@@ -1,20 +1,23 @@
-import json
 from time import sleep
-from kafka import KafkaConsumer, KafkaProducer
-consumer = KafkaConsumer(
-    'connectsnowflakek',
-    bootstrap_servers='localhost:9092',
-    group_id='test_consumer',
-    #value_deserializer=lambda v: json.dumps(v).encode("utf-8"),
-    #auto_offset_reset='earliest'
-)
+from kafka import KafkaConsumer
+import os
+
+CONNECTOR_NAME = os.getenv('CONNECTOR_NAME')
+if not CONNECTOR_NAME:
+  raise RuntimeError("CONNECTOR_NAME environment variable is not set")
+
+TOPIC_NAME = f'topic_{CONNECTOR_NAME}'
 
 if __name__ == "__main__":
 
-    while True:
-        sleep(0.1)
-        # consumer print full content of kafka
-        poll_results = consumer.poll() # timeout_ms=1000 * 60)
-        for partition, messages in poll_results.items():
-            for message in messages:
-                print("===> ", message)
+    print(f"Connecting to Kafka broker at localhost:9092, topic: {TOPIC_NAME}")
+
+    consumer = KafkaConsumer(
+        TOPIC_NAME,
+        bootstrap_servers="localhost:9092",
+        group_id='test_consumer',
+        auto_offset_reset='earliest'
+    )
+    for message in consumer:
+        print("===> ", message)
+    
