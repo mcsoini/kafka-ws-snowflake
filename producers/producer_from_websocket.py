@@ -1,5 +1,8 @@
 
-# TODO: add ws reconnect logic using on_error and on_close callbacks. 
+# TODO: 
+# - add ws reconnect logic using on_error and on_close callbacks.
+# - add key to messages
+# - implement Kafka producer error callback and flush on shutdown.
 
 from kafka import KafkaProducer
 import websocket
